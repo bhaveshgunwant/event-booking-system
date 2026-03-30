@@ -65,4 +65,45 @@ const createBooking = async (req, res) => {
     }
 };
 
-export default { createBooking };
+const getUserBookings = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const [user] = await pool.query("SELECT id FROM users WHERE id = ?", [id]);
+        if (user.length === 0) {
+            return res.status(404).json({ message: "User not found" });
+        }
+        
+        if (!id) {
+            return res.status(400).json({
+                message: "User ID is required"
+            });
+        }
+
+        const [bookings] = await pool.query(
+            `SELECT 
+                b.booking_code,
+                b.booking_date,
+                e.id AS event_id,
+                e.title,
+                e.date
+            FROM bookings b
+            JOIN events e ON b.event_id = e.id
+            WHERE b.user_id = ?
+            ORDER BY b.booking_date DESC`,
+            [id]
+        );
+
+        res.status(200).json({
+            count: bookings.length,
+            bookings
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            message: "Server error"
+        });
+    }
+};
+
+export default { createBooking, getUserBookings };

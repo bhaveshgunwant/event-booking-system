@@ -5,5 +5,6 @@ const router = express.Router();
 
 //  `/api/bookings`
 router.post("/", bookingController.createBooking);
+router.get("/user/:id", bookingController.getUserBookings);
 
 export default router;
