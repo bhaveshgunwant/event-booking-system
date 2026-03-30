@@ -1,5 +1,5 @@
-import app from "./src/app.js";
 import "dotenv/config";
+import app from "./src/app.js";
 import pool from "./src/db/db.js";
 
 const port = process.env.PORT;
