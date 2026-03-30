@@ -6,6 +6,7 @@ info:
 
 servers:
   - url: http://localhost:3000/api
+  - url: https://event-booking-system-uz52.onrender.com/api
 
 paths:
 

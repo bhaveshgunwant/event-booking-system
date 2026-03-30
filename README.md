@@ -16,6 +16,26 @@ Built using Node.js, Express, and MySQL with proper handling of concurrency and 
 
 ---
 
+## Live Deployment
+
+Backend Production:
+https://event-booking-system-uz52.onrender.com
+
+API Base URL:
+https://event-booking-system-uz52.onrender.com/api
+
+Swagger UI:
+
+Local:
+http://localhost:3000/api-docs
+
+Production:
+https://event-booking-system-uz52.onrender.com/api-docs
+
+
+Note: Use the production base URL for deployed API testing instead of localhost.
+---
+
 ## Features
 
 - Create and view events
@@ -25,6 +45,7 @@ Built using Node.js, Express, and MySQL with proper handling of concurrency and 
 - Attendance verification using booking code
 - Transaction handling to prevent overbooking
 - Row-level locking using `FOR UPDATE`
+- Prevents race conditions using database-level locking
 
 ---
 
@@ -107,7 +128,7 @@ To prevent race conditions during booking:
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repo-link>
+git clone https://github.com/bhaveshgunwant/event-booking-system
 cd event-booking-system
 ```
 
@@ -141,6 +162,7 @@ DB_HOST=localhost
 DB_USER=root
 DB_PASSWORD=your_password
 DB_NAME=event_system
+DB_PORT=3306
 ```
 
 ---
@@ -192,7 +214,7 @@ Postman collection is included for testing all endpoints:
 ## Project Structure
 
 ```
-Event Booking System/
+event-booking-system/
 ├── node_modules/
 ├── postman/
 │    ├── postman_collection.json
