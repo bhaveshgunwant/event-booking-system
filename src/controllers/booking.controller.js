@@ -52,8 +52,10 @@ const createBooking = async (req, res) => {
 
         res.status(201).json({
             message: "Booking successful",
-            bookingId: result.insertId,
-            bookingCode
+            booking: {
+                id: result.insertId,
+                code: bookingCode
+            }
         });
 
     } catch (error) {
@@ -67,17 +69,19 @@ const createBooking = async (req, res) => {
 
 const getUserBookings = async (req, res) => {
     try {
-        const { id } = req.params;
-        const [user] = await pool.query("SELECT id FROM users WHERE id = ?", [id]);
-        if (user.length === 0) {
-            return res.status(404).json({ message: "User not found" });
-        }
-        
         if (!id) {
             return res.status(400).json({
                 message: "User ID is required"
             });
         }
+        
+        const { id } = req.params;
+        const [user] = await pool.query("SELECT id FROM users WHERE id = ?", [id]);
+        if (user.length === 0) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        
 
         const [bookings] = await pool.query(
             `SELECT 
