@@ -28,6 +28,10 @@ const createEvent = async (req, res) => {
       });
     }
 
+    if (new Date(date) < new Date()) {
+        return res.status(400).json({ message: "Date must be in future" });
+    }
+    
     const [result] = await pool.query(
       `INSERT INTO events (title, description, date, total_capacity, remaining_tickets)
        VALUES (?, ?, ?, ?, ?)`,
