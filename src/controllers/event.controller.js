@@ -22,16 +22,22 @@ const createEvent = async (req, res) => {
   try {
     const { title, description, date, total_capacity } = req.body;
 
-    if (!title || !date || !total_capacity) {
+    if (!title || !date || total_capacity == null) {
       return res.status(400).json({
         message: "Title, date and capacity are required"
       });
     }
 
+    if (total_capacity <= 0) {
+        return res.status(400).json({
+            message: "Capacity must be greater than 0"
+        });
+    }
+
     if (new Date(date) < new Date()) {
         return res.status(400).json({ message: "Date must be in future" });
     }
-    
+
     const [result] = await pool.query(
       `INSERT INTO events (title, description, date, total_capacity, remaining_tickets)
        VALUES (?, ?, ?, ?, ?)`,
