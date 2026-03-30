@@ -17,4 +17,32 @@ const getEvents = async (req, res) => {
   }
 };
 
-export default {getEvents};
+
+const createEvent = async (req, res) => {
+  try {
+    const { title, description, date, total_capacity } = req.body;
+
+    if (!title || !date || !total_capacity) {
+      return res.status(400).json({
+        message: "Title, date and capacity are required"
+      });
+    }
+
+    const [result] = await pool.query(
+      `INSERT INTO events (title, description, date, total_capacity, remaining_tickets)
+       VALUES (?, ?, ?, ?, ?)`,
+      [title, description || null, date, total_capacity, total_capacity]
+    );
+
+    res.status(201).json({
+      message: "Event created",
+      eventId: result.insertId
+    });
+
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+export default {getEvents, createEvent};
