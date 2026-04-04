@@ -19,7 +19,7 @@ app.use("/api/users", userRoutes);
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 app.get("/", (req, res) => {
-    res.json({ message: "API is running!" });
+    res.json({ message: "API is running! for reference check out (github repo)readme.md: https://github.com/bhaveshgunwant/event-booking-system" });
 });
 
 
